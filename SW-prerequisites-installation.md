@@ -10,7 +10,9 @@ You can use any OS/distribution you like, but this instructions are limited to t
 * libtool
 * flex
 * bison
-* python3
+* python3  
+
+* [libnf](libnf)
 
 ### Library paths
 Each distribution and architecture have different default library paths, so choose LIBDIR accordingly.
