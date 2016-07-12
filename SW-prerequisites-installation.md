@@ -12,10 +12,10 @@ You can use any OS/distribution you like, but this instructions are limited to t
 * bison
 * python3
 * [libnf](#libnf)
-* [IPFIXcol](#IPFIXcol)
+* [IPFIXcol](#ipfixcol)
 * [fdistdump](#fdistdump)
-* [Corosync Cluster Engine](#Corosync Cluster Engine)
-* [Pacemaker](#Pacemaker)
+* [Corosync Cluster Engine](#corosync-cluster-engine)
+* [Pacemaker](#pacemaker)
 
 ### Library paths
 Each distribution and architecture have different default library paths, so choose LIBDIR accordingly.
