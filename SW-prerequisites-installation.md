@@ -118,7 +118,7 @@ $ apt-get install -t jessie-backports pacemaker
 ```
 
 ## GlusterFS
-GlusterFS is a scalable network filesystem. Using common off-the-shelf hardware, you can create large, distributed storage solutions for media streaming, data analysis, and other data- and bandwidth-intensive tasks. More on the [official website](https://www.gluster.org/) or the project [GitHub](https://github.com/gluster/glusterfs).
+GlusterFS is a scalable network filesystem. Using common off-the-shelf hardware, you can create large, distributed storage solutions for media streaming, data analysis, and other data- and bandwidth-intensive tasks. More on the [official website](https://www.gluster.org/) or the project [GitHub page](https://github.com/gluster/glusterfs).
 
 ### Prerequisites
 On Centos, we have to install additional repository:
