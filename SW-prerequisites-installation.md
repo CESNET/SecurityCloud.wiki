@@ -3,7 +3,8 @@ HA flow collector has several software prerequisites you have to install on each
 Some of these are programs are available as precompiled packages, therefore installation is easy (you can use package manager). The other programs are less common and are available only in the form of a source code.
 You can use any OS/distribution you like, but this instructions are limited to two GNU/Linux distributions: CentOS 7 and Debian 8.
 
-### Common prerequisites
+### List of prerequisites
+#### Common SW
 * GCC
 * automake
 * autoconf
@@ -11,14 +12,17 @@ You can use any OS/distribution you like, but this instructions are limited to t
 * flex
 * bison
 * python3
+* [libnf](#libnf) - interface for processing flow files
 
-### Software stack
-* [libnf](#libnf)
-* [IPFIXcol](#ipfixcol)
-* [fdistdump](#fdistdump)
-* [Corosync Cluster Engine](#corosync-cluster-engine)
-* [Pacemaker](#pacemaker)
-* [GlusterFS](#glusterfs)
+#### Collector core
+* [IPFIXcol](#ipfixcol) - flow reception and storage framework
+* [fdistdump](#fdistdump) - distributed flow query tool
+
+#### HA stack
+* [Corosync Cluster Engine](#corosync-cluster-engine) - communication layer
+* [Pacemaker](#pacemaker) - cluster resource manager
+* [PCS](#pcs) - Pacemaker/Corosync configuration system
+* [GlusterFS](#glusterfs) - distributed file system
 
 ### Library paths
 Each distribution and architecture have different default library paths, so choose LIBDIR accordingly.
@@ -114,17 +118,31 @@ Debian Jessie doesn't contain the Pacemaker packages, we will use `jessie-backpo
 ```sh
 $ echo "deb http://http.debian.net/debian jessie-backports main" > /etc/apt/sources.list.d/jessie-backports.list
 $ apt-get update
-$ apt-get install -t jessie-backports pacemaker
+$ apt-get install -y -t jessie-backports pacemaker
+```
+
+## PCS
+PCS is a Pacemaker/Corosync configuration system. It makes configuration and management of the whole cluster much more easier. It consists of command-line program **pcs** and a graphical user interface **pcs-gui**. More information on the project [GitHub page](#https://github.com/ClusterLabs/pcs).
+
+### Installation from the repositories - CentOS
+Precompiled package `pcs` is unfortunately only available for CentOS. For Debian the default configuration shell is `crmsh`, but we need PCS for configuration consistency.
+
+### Installation form the source - Debian
+```sh
+$ apt-get install -y python-setuptools python-lxml
+$ git clone https://github.com/ClusterLabs/pcs.git
+$ cd pcs/
+$ make install
 ```
 
 ## GlusterFS
 GlusterFS is a scalable network filesystem. Using common off-the-shelf hardware, you can create large, distributed storage solutions for media streaming, data analysis, and other data- and bandwidth-intensive tasks. More on the [official website](https://www.gluster.org/) or the project [GitHub page](https://github.com/gluster/glusterfs).
 
 ### Prerequisites
-On Centos, we have to install additional repository:
+On Centos, we have to install an additional repository:
 ```sh
-$ yum install centos-release-gluster38
+$ yum install -y centos-release-gluster38
 $ yum update
-$ yum install glusterfs-server glusterfs-resource-agents
+$ yum install -y glusterfs-server glusterfs-resource-agents
 ```
 Debian: `glusterfs-server`
