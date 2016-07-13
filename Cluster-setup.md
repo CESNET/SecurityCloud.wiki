@@ -15,3 +15,5 @@ $ systemctl enable ntpd
 
 ## DNS (optional)
 Use your DNS server or `/ets/hosts` file to map addresses to hostnames.
+
+## Storage
