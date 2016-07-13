@@ -144,5 +144,16 @@ On Centos, we have to install an additional repository:
 $ yum install -y centos-release-gluster38
 $ yum update
 $ yum install -y glusterfs-server glusterfs-resource-agents
+
+#start and enable GlusterFS daemon
+$ systemctl start glusterd.service
+$ systemctl enable glusterd.service
 ```
-Debian: `glusterfs-server`
+Debian:
+```sh
+$ apt-get install -y glusterfs-server
+
+#start and enable GlusterFS daemon
+$ systemctl start glusterfs-server
+$ systemctl enable glusterfs-server
+```
