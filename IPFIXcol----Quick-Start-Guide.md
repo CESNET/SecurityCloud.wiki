@@ -27,12 +27,12 @@ used in startup.xml. Can be viewed/edited with **ipfixconf** tool.
 configured at startup, which plugins are used and, for example, where flows
 will be stored. The XML is self-documented, so read the elements
 description carefully. Several configuration examples are given in
-["First start"](#example) section.
+the ["First start"](#example) section.
 
 Every "startup" configuration consists at least of one collecting and one
 exporting process.
 
-* `<collectingProcess>` specifies input plugin (TCP/UDP/...).
+* `<collectingProcess>` specifies an input plugin (TCP/UDP/...).
 * `<exportingProcess>` specifies output plugin(s).
 
 Section with intermediate plugins (`<intermediatePlugins>`) is optional.
@@ -46,7 +46,7 @@ Usual name of a manual page is:
 For example (manual page of JSON storage plugin): `man ipfixcol-json-output`
 
 If manual page is not available you can use README file in plugin's source
-code directory that should includes same info.
+code directory that should include same info.
 
 ##<a name="recmd"></a>Recommendation
 One of the most common causes of lost flow records transmitted over networks
