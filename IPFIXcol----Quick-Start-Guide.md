@@ -7,7 +7,7 @@ the [IPFIXcol Github page](http://github.com/CESNET/ipfixcol/).
 
 For installation steps see [SW prerequisities](https://github.com/CESNET/SecurityCloud/wiki/SW-prerequisites-installation#ipfixcol).
 
-Tip: If you are not going to use SCTP protocol (alternative for TCP and UDP)
+**Tip:** If you are not going to use SCTP protocol (alternative for TCP and UDP)
 for receiving IPFIX packets, add switch `--disable-sctp` to `./configure`
 during build of "IPFIXcol base".
 
@@ -28,10 +28,6 @@ configured at startup, which plugins are used and, for example, where flows
 will be stored. The XML is self-documented, so read the elements
 description carefully. Several configuration examples are given in
 ["First start"](#example) section.
-
-The collector listens on TCP, UDP or SCTP port based on the startup
-configuration. Any changes of startup configuration after the startup
-has no effect on the running collector.
 
 Every "startup" configuration consists at least of one collecting and one
 exporting process.
