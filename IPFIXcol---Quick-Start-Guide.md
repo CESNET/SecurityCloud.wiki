@@ -124,7 +124,7 @@ Note that the node `<exportingProcess>` inside the `<collectingProcess>` MUST
 match with the `<name>` inside the node `<exportingProcess>` which is on the
 same level as `<collectingProcess>`.
 
-To start collector with one of the configuration above use:
+To start collector with one of the configurations above use:
 
 `ipfixcol -c <file>  # replace <file> with tcp2json.xml or udp2json.xml`
 
@@ -132,7 +132,7 @@ Tip: By default, IPFIXcol shows only "error" messages. To show also warnings
 add switch `-v 1`.  The higher the number, the more information is printed.
 
 When you are satisfied with the configuration, you can optionaly replace
-the content of the file "/etc/ipfixcol/startup.xml" and just start collector:
+the content of the file "/etc/ipfixcol/startup.xml" and just start the collector:
 
 `ipfixcol`
 
@@ -168,5 +168,5 @@ Maybe you have noticed that `<singleManager>yes</singleManager>` is always
 used in all configurations listed above. It prevents the collector from
 creating more instances of output plugins. If options is set to `no`, then
 for each Observation Domain ID (ODID) are created separeted instances of
-output plugins. In this project is can cause unsuitable collisions.
-For this reason, all configurations are using enabled "single manager".
+output plugins. In this project is can cause unsuitable collisions and
+for this reason, all configurations are using enabled "single manager".
