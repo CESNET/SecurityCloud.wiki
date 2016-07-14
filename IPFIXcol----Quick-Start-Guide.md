@@ -131,6 +131,7 @@ the content of the file "/etc/ipfixcol/startup.xml" and just start the collector
 
 `ipfixcol`
 
+<a name="udp_warning"></a>
 > Warning: Keep in mind, when using UDP input plugin, IPFIX templates
 > (description of the content from an exporter) are distributed by an exporter
 > (i.e. probe) at regular intervals. The collector may not be able to interpret
