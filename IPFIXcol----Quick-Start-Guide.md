@@ -1,5 +1,3 @@
-# IPFIXcol - Quick Start Guide
-
 ##<a name="what"></a>What is IPFIXcol
 
 IPFIXcol is a flexible IPFIX and NetFlow data collector designed to be easily
