@@ -84,6 +84,13 @@ $ autoreconf -i
 $ ./configure --prefix=/usr/ --libdir=$LIBDIR --sysconfdir=/etc/
 $ make
 $ make install
+
+#JSON storage plugin (optional, for flow streaming in JSON)
+$ cd ipfixcol/plugins/storage/json
+$ autoreconf -i
+$ ./configure --prefix=/usr/ --libdir=$LIBDIR --sysconfdir=/etc/
+$ make
+$ make install
 ```
 
 ## fdistdump
