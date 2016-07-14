@@ -108,10 +108,10 @@ As you can see, both files have the node `<collectingProcess>` with
 a configuration of TCP input `<tcpCollector>` or UDP input `<udpCollector>`.
 On the _same_ level as the `<collectingProcess>` is also `<exportingProcess>`
 with the configuration of JSON output plugin (type of the plugin is defined
-by the node `<fileFormat>` inside `<fileWriter>`). Various options defines
-transformation of IPFIX records to an output format. JSON records will be 
+by the node `<fileFormat>` inside `<fileWriter>`). Various options define
+the transformation process of IPFIX records to an output format. JSON records will be 
 stored into files to the directory `/tmp/ipfixcol/flow/%Y/%m/%d/` where
-`/%Y/%m/%d/` is replaces with the current system time. The output file is
+`/%Y/%m/%d/` is replaced with the current system time. The output file is
 automatically rotated and renamed every N minutes, in this case 5 minutes.
 
 Note that the node `<exportingProcess>` inside the `<collectingProcess>` MUST
@@ -122,18 +122,19 @@ To start collector with one of the configurations above use:
 
 `ipfixcol -c <file>  # replace <file> with tcp2json.xml or udp2json.xml`
 
-Tip: By default, IPFIXcol shows only "error" messages. To show also warnings
+**Tip:** By default, IPFIXcol shows only "error" messages. To show also warnings
 add switch `-v 1`.  The higher the number, the more information is printed.
+Maximum verbosity level is 3 (debug).
 
-When you are satisfied with the configuration, you can optionaly replace
+When you are satisfied with the configuration, you can optionally replace
 the content of the file "/etc/ipfixcol/startup.xml" and just start the collector:
 
 `ipfixcol`
 
-> Warning: Keep in mind, when using UDP input plugin that IPFIX templates
+> Warning: Keep in mind, when using UDP input plugin, IPFIX templates
 > (description of the content from an exporter) are distributed by an exporter
 > (i.e. probe) at regular intervals. The collector may not be able to interpret
-> the data immediately after start for a certain time (sometimes more than
+> the data immediately after start for a certain amount of time (sometimes more than
 > 10 minutes, depending on a configuration of the exporter). During this time
 > no JSON files are created. This issue does not apply to communications over
 > TCP and SCTP.
@@ -160,7 +161,7 @@ maintainers [here](http://www.iana.org/assignments/enterprise-numbers))
 
 Maybe you have noticed that `<singleManager>yes</singleManager>` is always
 used in all configurations listed above. It prevents the collector from
-creating more instances of output plugins. If options is set to `no`, then
-for each Observation Domain ID (ODID) are created separeted instances of
-output plugins. In this project is can cause unsuitable collisions and
-for this reason, all configurations are using enabled "single manager".
+creating more instances of output plugins. If the option is set to `no`, then
+for each Observation Domain ID (ODID) are created separated instances of
+output plugins. In this project it can cause unsuitable collisions and
+for this reason, all configurations are using "single manager" enabled.
