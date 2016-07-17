@@ -68,7 +68,7 @@ task type.
 
 An essential task of *subcollector* nodes is storing incoming flows to files
 of 5 minutes timeslots readable by fdistdump (or nfdump). For this purpose, 
-you can use the configuration (**TODO: link na basic/collector.xml**) that
+you can use the [configuration](../blob/master/ipfixcol/examples/02_Distributed_environment/subcollector_node/storage/collector.xml) that
 use input plugin (tcpCollector) for receiving forwarded packets with flows
 from a *proxy* node. Flow storage is realized by the output
 plugin ("lnfstore") that converts and store IPFIX data into nfdump files
@@ -88,14 +88,14 @@ At least the profile 'live' is always available and is used to store your all
 incoming flow data. 'live' profile includes one or more subprofiles that are
 used for a selection of flows.
 
-An example configuration (**TODO: link na profiles/collector.xml**) 
+An example [configuration](../blob/master/ipfixcol/examples/02_Distributed_environment/subcollector_node/storage_with_profiles/collector.xml)
 for IPFIXcol basically extends previous configuration. It adds a new
 intermediate plugin (profiler) and changes parameters of the storage plugin
 (lnfstore) to use metadata (directories, etc.) from the profiler for
 storing flows.
 
 Profiles must be specified in XML file
-(example here (**TODO: link na profiles/profiles.xml**)) and the path to
+(example [here](../blob/master/ipfixcol/examples/02_Distributed_environment/subcollector_node/storage_with_profiles/profiles.xml)) and the path to
 this file must be specified in the `<profiles>` parameter of the
 `<collectingProcess>`.
 
@@ -110,7 +110,7 @@ configuration of the profiles.
 ###<a name="flow_stream"></a>Flow streaming in JSON
 
 You can also stream flow data in readable JSON format for further processing.
-To do this use the configuration (**TODO: link na streaming/collector.xml**)
+To do this use the [configuration](../blob/master/ipfixcol/examples/02_Distributed_environment/subcollector_node/streaming_in_json/collector.xml)
 with a JSON output plugin. This plugin can stream JSON data directly to fixed
 selected IP adresses or it can also act as a TCP server. For JSON format
 configuration and more information see manual page of the JSON plugin
