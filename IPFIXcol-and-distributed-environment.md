@@ -12,7 +12,8 @@ IPFIXcol should contain only plugins for flow receiving and forwarding.
 
 ##<a name="proxy"></a>Proxy node
 
-An example configuration file for a *proxy* node (**TODO: link na proxy/proxy.xml**)
+An [example](../blob/master/ipfixcol/examples/02_Distributed_environment/proxy_node/proxyUDP.xml)
+configuration file for a UDP *proxy* node
 shows the configuration of the input plugin for receiving UDP pakets
 ("udp-cpgCollector") from IPFIX or NetFlow probes and the configuration of
 the output plugin ("forwarding").
@@ -48,7 +49,7 @@ to these machines. To avoid sending flows to the backup proxies,
 that can run on the same node as any *subcollector*, flows should be
 forwarded to different port (for example: 4741). An alternative version of
 the startup configuration for receiving TCP packet ("tcpCollector") is
-available here. **TODO: reference**.
+available [here](../blob/master/ipfixcol/examples/02_Distributed_environment/proxy_node/proxyTCP.xml).
 Feel free to copy above configurations and edit (at least) the list of 
 the destination IP adresses.
 
