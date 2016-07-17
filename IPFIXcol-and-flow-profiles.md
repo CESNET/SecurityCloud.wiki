@@ -16,6 +16,8 @@ To do this, we can create a profile "emails" with channels "pop3", "imap" and
 it will meet condition of the "pop3" channel and will be labeled as the flow
 that belong to the profile "emails".
 
+[Profiles](../blob/master/ipfixcol/examples/03_Profiles/Profiles_diagram.svg)
+
 The profiles can be nested and create a tree hierarchy (as shown in Figure 1).
 Each channel in a profile uses as a flow source one or more channels those
 belongs to the *direct* parent of the profile. For example, the channel "http"
