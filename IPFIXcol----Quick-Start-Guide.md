@@ -140,6 +140,26 @@ the content of the file "/etc/ipfixcol/startup.xml" and just start the collector
 > no JSON files are created. This issue does not apply to communications over
 > TCP and SCTP.
 
+We prepared a [file](../blob/master/ipfixcol/examples/01_QuickStartGuide/example_flows.ipfix) with few anonymized IPFIX flows, so you can try the
+IPFIXcol configurations, even without running your flow exporter. Just download
+the file and use `ipfixsend` tool (installed together with IPFIXcol).
+For example, to send flow records over UDP protocol with realtime simulation:
+
+`ipfixsend -d 127.0.0.1 -p 4739 -t UDP -i example_flows.ipfix -n 1 -R 1.0`
+
+where:
+
+* `-d 127.0.0.1` - destination IP address of the collector
+* `-p 4739` - destination port
+* `-t UDP` - transmission protocol
+* `-i example_flows.ipfix` - input file
+* `-n 1` - how many times the file should be sent
+* `-R 1.0` - real-time sending mode
+
+When all records are sent, the `ipfixsend` will terminate. For all options
+see `ipfixsend -h`. In this case, the problem with UDP templates does not apply,
+because the tool sends templates immediately after the start.
+
 After a while, it is time to analyze JSON files. To transform any file into
 more human readable form you can use any JSON formatter or 
 [this](../blob/master/ipfixcol/examples/01_QuickStartGuide/json_pretty.py) 
