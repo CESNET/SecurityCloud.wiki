@@ -143,7 +143,7 @@ the content of the file "/etc/ipfixcol/startup.xml" and just start the collector
 We prepared a [file](../blob/master/ipfixcol/examples/01_QuickStartGuide/example_flows.ipfix) with few anonymized IPFIX flows, so you can try the
 IPFIXcol configurations, even without running your flow exporter. Just download
 the file and use `ipfixsend` tool (installed together with IPFIXcol).
-For example, to send flow records over UDP protocol with realtime simulation:
+For example, to send flow records over UDP protocol with realtime simulation use:
 
 `ipfixsend -d 127.0.0.1 -p 4739 -t UDP -i example_flows.ipfix -n 1 -R 1.0`
 
@@ -156,8 +156,8 @@ where:
 * `-n 1` - how many times the file should be sent
 * `-R 1.0` - real-time sending mode
 
-When all records are sent, the `ipfixsend` will terminate. For all options
-see `ipfixsend -h`. In this case, the problem with UDP templates does not apply,
+When all records are sent, the `ipfixsend` will terminate (for all options
+see `ipfixsend -h`). In this case, the problem with UDP templates does not apply,
 because the tool sends templates immediately after the start.
 
 After a while, it is time to analyze JSON files. To transform any file into
