@@ -5,10 +5,9 @@ SecurityCloud project aims at developing innovative solution for distributed IP 
 SecurityCloud collector is a distributed flow-based processing software based on master, slaves and proxy architecture. Proxy serves to receive flow records and distributes (round-robin) these flow records to the slaves while master serves as a central point to query the stored flow records. Please note that a node may serve as master, proxy or slave at the same time.
 
 
-![Proxy](https://www.liberouter.org/wp-content/uploads/2016/02/proxy.png)
+[[https://github.com/CESNET/SecurityCloud/blob/master/doc/images/proxy.png|alt=octocat|width=600px]]
+[[https://github.com/CESNET/SecurityCloud/blob/master/doc/images/mapreduce.png|alt=mapreduce|width=600px]]
 
-
-![MapReduce](https://www.liberouter.org/wp-content/uploads/2016/02/mapreduce.png)
 
 SecurityCloud collector consists of two core tools - IPFIXcol and fdistdump. IPFIXcol receives, distributes and stores flow data while fdistdump executes ad hoc user queries upon stored data. IPFIXcol must be instantiated as proxy at proxy node and as collector at slave nodes. Fdistdump is a command line tool that utilizes MPI to communicate with slaves during query execution and utilizes libnf library to read flow data.
 
