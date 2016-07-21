@@ -19,8 +19,9 @@ that belong to the profile "emails".
 [[https://cdn.rawgit.com/CESNET/SecurityCloud/master/ipfixcol/examples/03_Profiles/Profiles_diagram.svg|alt=profiles]]
 
 The profiles can be nested and create a tree hierarchy (as shown in Figure 1).
-Each channel in a profile uses as a flow source one or more channels those
-belongs to the *direct* parent of the profile. For example, the channel "http"
+Each channel in a profile uses one or more channels as a flow source. Those
+channels can only use data provided by channels of the *direct* parent of the profile. 
+For example, the channel "http"
 in the profile "office" can use only "net1", "net2" or "net3" channels.
 The exception is the highest level i.e. "live" profile. This profile must be
 always present and its channels collect all flow data intended for profiling.
