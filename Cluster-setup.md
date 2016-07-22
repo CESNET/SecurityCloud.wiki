@@ -15,7 +15,7 @@ $ systemctl enable ntpd
 ```
 
 ## DNS (optional)
-Use your DNS server or `/ets/hosts` file to map addresses to hostnames. Mapping has to be consistent across all the nodes, i.e. local hostname must not map to localhost IP! Following line in `/etc/hosts` is will cause problems:
+Use your DNS server or `/ets/hosts` file to map addresses to hostnames. Mapping has to be consistent across all the nodes, i.e. local hostname must not map to localhost IP! Following line in `/etc/hosts` will cause problems and records like that have to be avoided:
 ```
 127.0.0.1 securitycloud.example.com securitycloud
 ```
