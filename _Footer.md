@@ -1,0 +1,1 @@
+The SecurityCloud project is supported by the [Technology Agency of the Czech Republic](https://www.tacr.cz/index.php/en/) under No. TA04010062 Technology for processing and analysis of network data in big data concept.
