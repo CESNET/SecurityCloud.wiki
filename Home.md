@@ -16,6 +16,7 @@ As you can see on the picture below, primary task of the proxy node is to split 
 
 ### Flow records query
 Each flow query consists of four phases:
+
 1. User creates the query and sends it to the proxy node.
 2. Flow records from required time interval are spread across all the subcollectors (round-robin), therefore proxy node creates sub-query on each one of them (map phase).
 3. Each sub-query is processed independently and all the subcollectors works at the same time. Result is then send back to the proxy node (reduce phase).
