@@ -54,10 +54,10 @@ This configuration provides the best utilization of the computers, because activ
 
 You can see one `node_proxy` and three `node_subcollector` keys in the example below. Active proxy will prefer the dedicated proxy node and passive proxy will run on one of the subcollectors.
 ```
-node_proxy=proxy1.example.com
-node_subcollector=sub1.example.com
-node_subcollector=sub2.example.com
-node_subcollector=sub3.example.com
+node_proxy=proxy1.securitycloud.com
+node_subcollector=sub1.securitycloud.com
+node_subcollector=sub2.securitycloud.com
+node_subcollector=sub3.securitycloud.com
 ```
 
 #### Multiple dedicated proxies
@@ -67,9 +67,9 @@ Proxy set and the subcollector set are disjoint. This configuration is the best 
 
 In the configuration below, active proxy will prefer the first `node_proxy`, all the other proxies will be passive.
 ```
-node_proxy=proxy1.example.com
-node_proxy=proxy2.example.com
-node_subcollector=sub1.example.com
-node_subcollector=sub2.example.com
-node_subcollector=sub3.example.com
+node_proxy=proxy1.securitycloud.com
+node_proxy=proxy2.securitycloud.com
+node_subcollector=sub1.securitycloud.com
+node_subcollector=sub2.securitycloud.com
+node_subcollector=sub3.securitycloud.com
 ```
