@@ -3,6 +3,7 @@
   * [Prerequisites](SW prerequisites installation)
   * [Cluster setup](Cluster setup)
   * [Storage setup](Storage)
+  * [Setup the IPFIXcol](Setup the IPFIXcol)
 * [Collecting flow records](Collecting flow records)
   * [Quick Start Guide](IPFIXcol Quick Start Guide)
   * [Distributed environment](IPFIXcol and distributed environment)
