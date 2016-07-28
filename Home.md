@@ -24,14 +24,3 @@ Each flow query consists of four phases:
 Although we call it map and reduce phases, it is not the same as a MapReduce programming model as you may know from the Hadoop framework.
 
 ![Flow query](https://cdn.rawgit.com/CESNET/SecurityCloud/master/doc/fig/flow_query.svg)
-
-
-# Installation instructions
-1. Get a computer cluster with at least two nodes
-   * commodity off the shelf hardware is welcome
-   * clean CentOS or Debian installation is recommended
-   * node-local storage suitable for your flow files
-   * at least Gigabit Ethernet is recomended
-2. [[Install|SW prerequisites installation]]  all the prerequisites on all nodes.
-3. [[Setup|Cluster setup]] your cluster environment.
-4. ...
