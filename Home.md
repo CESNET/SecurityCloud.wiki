@@ -3,7 +3,7 @@ SecurityCloud project aims at developing innovative solution for distributed IP 
 
 
 # Architecture overview
-SecurityCloud collector is a distributed flow-based processing software. Architecture is based on the **master/slave model**, although we usually call master as a proxy and slave as a subcollector. Both proxy and subcollector nodes simultaneously performs flow reception/storage and handling of flow queries.
+SecurityCloud collector is a distributed flow-based processing software. Architecture is based on the **master/slave model**, although we usually use the **proxy/subcollector** terminology, where proxy works as a master and subcollector as a slave or a worker. Both proxy and subcollector nodes simultaneously performs flow reception/storage and handling of flow queries.
 
 SecurityCloud collector consists of two core tools - **IPFIXcol** and **fdistdump**. IPFIXcol receives, distributes and stores flow data while fdistdump executes ad hoc user queries upon stored data. IPFIXcol must be instantiated as a proxy at the proxy node and as a subcollector at the subcollector node. Fdistdump is a command line tool that utilizes MPI to communicate with subcollectors during query execution and uses libnf library to read flow data.
 
