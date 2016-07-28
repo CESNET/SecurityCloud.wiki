@@ -35,7 +35,7 @@ $ ./install.sh check
 $ ./install.sh glusterfs
 ```
 
-### Verification
+### Verify installation
 Now you can verify that all the actions were successful and GlusterFS is ready.
 
 GlusterFS services should be running:
