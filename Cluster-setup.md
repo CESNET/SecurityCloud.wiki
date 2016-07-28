@@ -73,3 +73,10 @@ node_subcollector=sub1.securitycloud.com
 node_subcollector=sub2.securitycloud.com
 node_subcollector=sub3.securitycloud.com
 ```
+
+### Check node configuration
+Once you have your cluster ready and node section of the `setup.conf` filled, you can run some tests that should verify correct cluster setup.
+```
+./install.sh check
+```
+If this script reports any error, it will give you enough information about the problem it found. Fix those and make sure there are no errors before you will continue to the next step.
