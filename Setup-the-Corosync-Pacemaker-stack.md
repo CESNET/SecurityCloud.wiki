@@ -108,3 +108,43 @@ Ordering Constraints:
 Colocation Constraints:
   virtual-ip with ipfixcol-proxy-clone (score:INFINITY)
 ```
+
+### Verify the operation
+#### Reception and storage
+Together with IPFIXcol, several other tools are installed. One of them, the `ipfixsend`, can replay IPFIX file.  This is very useful for us now, because we've got all the programs running and we want to see if everything is working. In the SecurityCloud repository, there is a IPFIX file prepared for this purpose. Lets replay it and simulate the IPFIX exporter (let the `ipfixsend` running for few minutes):
+```Shell
+# change the VIRTUAL_IP according to what you set in the `install.conf`
+$ ipfixsend -i SecurityCloud/ipfixcol/examples/01_QuickStartGuide/example_flows.ipfix -d $VIRTUAL_IP -R 1.0
+```
+
+Each subcollector received its portion of the data and stored it to the `flow` shared volume in the directory named after the node's hostname:
+```Shell
+$ ls -l /data/flow/
+total 32
+drwxr-x--x 3 root root 4096 Jul 29 11:45 sub1.securitycloud.com
+drwxr-x--x 3 root root 4096 Jul 29 11:45 sub2.securitycloud.com
+drwxr-x--x 3 root root 4096 Jul 29 11:45 sub3.securitycloud.com
+```
+
+#### Querying
+Now we got some flow data on each node that we can query, hooray :heart_eyes:! In a subdirectory named after the node's hostname, there is a directory structure in the form of a `year/month/day/` (e.g. /data/flow/sub1.securitycloud.com/2016/08/10/) where all your flow data are stored. Path parameter to the `fdistdump-ha` is either absolute path or a path relative to the subdirectory named after the node's hostname (e.g. year/ or year/month/ or year/month/day/, ...). For more information run `fdistdump-ha -h`.
+```Shell
+$ fdistdump-ha -f "-s srcport" 2016
+launching command: mpiexec -wdir /tmp/ -host proxy1.securitycloud.com,sub1.securitycloud.com,sub2.securitycloud.com,sub3.securitycloud.com fdistdump -s srcport /data/glusterfs/flow/brick1/%h/2016
+
+first                       last                        bytes       pkts        flows     srcport     duration         bps         pps       bpp
+2015-08-03 12:08:14.029     2015-08-03 12:11:32.474     424.5 M     360.9 k     8.6 k     443         00:03:18.445     17.1 M      1.8 k     1.2 k
+2015-08-03 12:11:09.523     2015-08-03 12:11:38.594     833.4 k     5.0 k       4.7 k     53          00:00:29.071     229.3 k     171.6     167.0
+2015-08-03 12:08:19.116     2015-08-03 12:11:32.534     50.4 M      50.6 k      4.4 k     80          00:03:13.418     2.1 M       261.8     996.0
+2015-08-03 12:09:15.578     2015-08-03 12:11:31.967     116.7 k     970         600       0           00:02:16.389     6.8 k       7.1       120.0
+2015-08-03 12:11:12.771     2015-08-03 12:11:31.565     28.0 k      450         350       5228        00:00:18.794     11.9 k      23.9      62.0
+2015-08-03 12:11:07.743     2015-08-03 12:11:30.909     31.9 k      250         220       3544        00:00:23.166     11.0 k      10.8      127.0
+2015-08-03 12:11:21.091     2015-08-03 12:11:32.021     37.1 k      270         220       6881        00:00:10.930     27.2 k      24.7      137.0
+2015-08-03 12:11:02.444     2015-08-03 12:11:32.486     41.5 k      750         190       5222        00:00:30.042     11.1 k      25.0      55.0
+2015-08-03 12:11:23.204     2015-08-03 12:11:32.159     12.9 k      170         170       123         00:00:08.955     11.5 k      19.0      76.0
+2015-08-03 12:11:22.359     2015-08-03 12:11:31.821     72.2 k      930         160       2703        00:00:09.462     61.0 k      98.3      77.0
+
+summary: 39.8 k flows, 567.0 k packets, 490.0 M bytes
+         0.068097 seconds, 584.3 k flows/second
+```
+On the first line of the output you can see the actual command we are running (`fdistdump-ha` is just a wrapper for `fdistdump`). The command is suited for the current state of the cluster (if node is down, use its successor). Following lines are results to your query!
