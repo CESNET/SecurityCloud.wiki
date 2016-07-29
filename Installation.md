@@ -9,4 +9,4 @@
 4. [Setup your storage](Setup the storage).
 5. [Setup the IPFIXcol](Setup the IPFIXcol).
 6. [Setup the fdistdump](Setup the fdistdump).
-7. [Setup the Corosync/Pacemaker stack](Setup the Corosync/Pacemaker stack).
+7. [Setup the Corosync-Pacemaker stack](Setup the Corosync-Pacemaker stack).
