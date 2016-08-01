@@ -46,6 +46,7 @@ $ ps -C glusterd,glusterfs,glusterfsd
  8550 ?        00:00:00 glusterfs
  8777 ?        00:00:00 glusterfs
  8843 ?        00:00:00 glusterfs
+...
 ```
 
 Connections between nodes should be established:
@@ -62,15 +63,9 @@ tcp        0      0 127.0.0.1:49121         127.0.0.1:24007         ESTABLISHED
 ...
 ```
 
-Custom filter should be present:
-```Shell
-$ file /usr/lib64/glusterfs/3.8.1/filter/filter.py
-/usr/lib64/glusterfs/3.8.1/filter/filter.py: Python script, ASCII text executable
-```
-
 All nodes should be present in the trusted pool in a connected state:
 ```Shell
-[root@proxy2 ~]# gluster pool list
+$ gluster pool list
 UUID                                    Hostname                        State
 b6a46565-45c1-4b54-8611-950616cbc765    sub1.securitycloud.com          Connected 
 9435070c-0f2c-40b9-be94-da91c4a4c0d3    sub2.securitycloud.com          Connected 
