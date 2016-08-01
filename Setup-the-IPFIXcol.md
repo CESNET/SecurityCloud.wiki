@@ -1,8 +1,8 @@
 If you don't have any experience with the IPFIXcol, please read at least the [collecting flow records](Collecting flow records) section of this wiki. If you've already worked with the IPFIXcol before, read it anyway :smile:.
 
 ### Run the installation script
-```Shell
 On an arbitrary node run:
+```Shell
 ./install.sh ipfixcol
 ```
 
