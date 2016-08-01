@@ -2,6 +2,7 @@
 Only one configuration option in `install.conf` is mandatory for this step: the `virtual_ip`. This is the only IP address you should use to access your cluster, because it ensures transparency of the active proxy failure. This virtual IP is assigned to one of the the computers, where proxy is running (thus making it **active**, the other proxies are **passive**). In case of failure, it is transparently migrated to one of the passive proxies (activating it).
 
 ### Run the installation script
+In an arbitrary node run:
 ```Shell
 ./install.sh stack
 ```
