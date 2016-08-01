@@ -31,7 +31,6 @@ $ systemctl enable glusterfs-server
 ### Run installation script
 On an arbitrary node run:
 ```Shell
-$ ./install.sh check
 $ ./install.sh glusterfs
 ```
 
