@@ -12,6 +12,7 @@ You can use any OS/distribution you like, but this instructions are limited to t
 * flex
 * bison
 * python3
+* xmllint
 * [libnf](#libnf) - interface for processing flow files
 
 #### Collector core
@@ -129,7 +130,7 @@ $ apt-get install -y -t jessie-backports pacemaker
 ```
 
 ## PCS
-PCS is a Pacemaker/Corosync configuration system. It makes configuration and management of the whole cluster much more easier. It consists of command-line program **pcs** and a graphical user interface **pcs-gui**. More information on the project [GitHub page](#https://github.com/ClusterLabs/pcs).
+PCS is a Pacemaker/Corosync configuration system. It makes configuration and management of the whole cluster much more easier. It consists of command-line program **pcs** and a graphical user interface **pcs-gui**. More information on the project [GitHub page](https://github.com/ClusterLabs/pcs).
 
 ### Installation from the repositories - CentOS
 Precompiled package `pcs` is unfortunately only available for CentOS. For Debian the default configuration shell is `crmsh`, but we need PCS for configuration consistency.
