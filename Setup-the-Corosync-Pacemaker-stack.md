@@ -54,7 +54,7 @@ pacemakerd
 
 ```
 
-Installation script also set some **properties** (attributes) for you. Important properties are `flow-primary-brick` and `flow-backup-brick` which should be set to the values of `gfs_flow_primary_brick` and `gfs_flow_backup_brick` options from `setup.conf`, respectively. Property `stonith-enabled` is set to false, you should enable STONITH if you have any fencing device. As you can see in the Node Attributes section of the output, each subcollector has assigned a `successor`. 
+Installation script also set some **properties** (attributes) for you. Important properties are `flow-primary-brick` and `flow-backup-brick` which should be set to the values of `gfs_flow_primary_brick` and `gfs_flow_backup_brick` options from `setup.conf`, respectively. Property `stonith-enabled` is set to false, you should enable STONITH if you have any fencing device. As you can see in the Node Attributes section of the output, each subcollector has assigned a `successor`.
 ```Shell
 $ pcs property show
 Cluster Properties:
@@ -66,26 +66,26 @@ Cluster Properties:
  have-watchdog: false
  stonith-enabled: false
 Node Attributes:
- sub1.securitycloud.com: successor=2
- sub2.securitycloud.com: successor=3
- sub3.securitycloud.com: successor=1
+ sub1.example.org: successor=2
+ sub2.example.org: successor=3
+ sub3.example.org: successor=1
 ```
 
-During installation were created several **resources** - primitives and clones. `gluster-daemon` manages GlusterFS service, `gluster-conf-mount` and `gluster-flow-mount` ensures that both GlusterFS volumes are mounted. `ipfixcol-proxy` manages proxy instances of the IPFIXcol and `ipfixcol-subcollector` manages subcollector instances. As you can see, proxy is started on the dedicated proxy node (proxy1.securitycloud.com) and on a subcollector (sub1.securitycloud.com). Active instance is on the dedicated node, because `virtual-ip` resource is also started on the dedicated node. Subcollector is started on all the subcollector nodes. All resources except `virtual-ip` are cloned (started on multiple nodes).
+During installation were created several **resources** - primitives and clones. `gluster-daemon` manages GlusterFS service, `gluster-conf-mount` and `gluster-flow-mount` ensures that both GlusterFS volumes are mounted. `ipfixcol-proxy` manages proxy instances of the IPFIXcol and `ipfixcol-subcollector` manages subcollector instances. As you can see, proxy is started on the dedicated proxy node (proxy1.example.org) and on a subcollector (sub1.example.org). Active instance is on the dedicated node, because `virtual-ip` resource is also started on the dedicated node. Subcollector is started on all the subcollector nodes. All resources except `virtual-ip` are cloned (started on multiple nodes).
 ```Shell
 $ pcs resource show
  Clone Set: gluster-daemon-clone [gluster-daemon]
-     Started: [ proxy1.securitycloud.com sub1.securitycloud.com sub2.securitycloud.com sub3.securitycloud.com ]
+     Started: [ proxy1.example.org sub1.example.org sub2.example.org sub3.example.org ]
  Clone Set: gluster-conf-mount-clone [gluster-conf-mount]
-     Started: [ proxy1.securitycloud.com sub1.securitycloud.com sub2.securitycloud.com sub3.securitycloud.com ]
+     Started: [ proxy1.example.org sub1.example.org sub2.example.org sub3.example.org ]
  Clone Set: gluster-flow-mount-clone [gluster-flow-mount]
-     Started: [ proxy1.securitycloud.com sub1.securitycloud.com sub2.securitycloud.com sub3.securitycloud.com ]
+     Started: [ proxy1.example.org sub1.example.org sub2.example.org sub3.example.org ]
  Clone Set: ipfixcol-proxy-clone [ipfixcol-proxy]
-     Started: [ proxy1.securitycloud.com sub1.securitycloud.com ]
+     Started: [ proxy1.example.org sub1.example.org ]
  Clone Set: ipfixcol-subcollector-clone [ipfixcol-subcollector]
-     Started: [ sub1.securitycloud.com sub2.securitycloud.com sub3.securitycloud.com ]
-     Stopped: [ proxy1.securitycloud.com ]
- virtual-ip     (ocf::heartbeat:IPaddr2):       Started proxy1.securitycloud.com
+     Started: [ sub1.example.org sub2.example.org sub3.example.org ]
+     Stopped: [ proxy1.example.org ]
+ virtual-ip     (ocf::heartbeat:IPaddr2):       Started proxy1.example.org
 ```
 
 The last thing installation script set was **constraints**. Your output should be the same as output below.
@@ -122,16 +122,16 @@ Each subcollector received its portion of the data and stored it to the `flow` s
 ```Shell
 $ ls -l /data/flow/
 total 32
-drwxr-x--x 3 root root 4096 Jul 29 11:45 sub1.securitycloud.com
-drwxr-x--x 3 root root 4096 Jul 29 11:45 sub2.securitycloud.com
-drwxr-x--x 3 root root 4096 Jul 29 11:45 sub3.securitycloud.com
+drwxr-x--x 3 root root 4096 Jul 29 11:45 sub1.example.org
+drwxr-x--x 3 root root 4096 Jul 29 11:45 sub2.example.org
+drwxr-x--x 3 root root 4096 Jul 29 11:45 sub3.example.org
 ```
 
 #### Querying
-Now we got some flow data on each node that we can query, hooray :heart_eyes:! In a subdirectory named after the node's hostname, there is a directory structure in the form of a `year/month/day/` (e.g. /data/flow/sub1.securitycloud.com/2016/08/10/) where all your flow data are stored. Path parameter to the `fdistdump-ha` is either absolute path or a path relative to the subdirectory named after the node's hostname (e.g. year/ or year/month/ or year/month/day/, ...). For more information run `fdistdump-ha -h`.
+Now we got some flow data on each node that we can query, hooray :heart_eyes:! In a subdirectory named after the node's hostname, there is a directory structure in the form of a `year/month/day/` (e.g. /data/flow/sub1.example.org/2016/08/10/) where all your flow data are stored. Path parameter to the `fdistdump-ha` is either absolute path or a path relative to the subdirectory named after the node's hostname (e.g. year/ or year/month/ or year/month/day/, ...). For more information run `fdistdump-ha -h`.
 ```Shell
 $ fdistdump-ha -f "-s srcport" 2016
-launching command: mpiexec -wdir /tmp/ -host proxy1.securitycloud.com,sub1.securitycloud.com,sub2.securitycloud.com,sub3.securitycloud.com fdistdump -s srcport /data/glusterfs/flow/brick1/%h/2016
+launching command: mpiexec -wdir /tmp/ -host proxy1.example.org,sub1.example.org,sub2.example.org,sub3.example.org fdistdump -s srcport /data/glusterfs/flow/brick1/%h/2016
 
 first                       last                        bytes       pkts        flows     srcport     duration         bps         pps       bpp
 2015-08-03 12:08:14.029     2015-08-03 12:11:32.474     424.5 M     360.9 k     8.6 k     443         00:03:18.445     17.1 M      1.8 k     1.2 k

@@ -17,7 +17,7 @@ $ systemctl enable ntpd
 # DNS
 Use your DNS server or `/ets/hosts` file to map addresses to hostnames. Mapping has to be consistent across all the nodes, i.e. local hostname must not map to localhost IP! Following line in `/etc/hosts` will cause problems and records like that have to be avoided:
 ```
-127.0.0.1 sub1.securitycloud.com sub1
+127.0.0.1 sub1.example.org sub1
 ```
 
 # SecurityCloud collector
@@ -42,9 +42,9 @@ Proxy set is a subset of the subcollector set. This is the worst option, because
 
 As you can see in the example configuration below, there isn't defined any `node_proxy`. Installation script will therefore choose the first and a the second subcollector and use them also as a active and a passive proxy, respectively.
 ```
-node_subcollector=sub1.securitycloud.com
-node_subcollector=sub2.securitycloud.com
-node_subcollector=sub3.securitycloud.com
+node_subcollector=sub1.example.org
+node_subcollector=sub2.example.org
+node_subcollector=sub3.example.org
 ```
 
 #### One dedicated proxy
@@ -54,10 +54,10 @@ This configuration provides the best utilization of the computers, because activ
 
 You can see one `node_proxy` and three `node_subcollector` keys in the example below. Active proxy will prefer the dedicated proxy node and passive proxy will run on one of the subcollectors.
 ```
-node_proxy=proxy1.securitycloud.com
-node_subcollector=sub1.securitycloud.com
-node_subcollector=sub2.securitycloud.com
-node_subcollector=sub3.securitycloud.com
+node_proxy=proxy1.example.org
+node_subcollector=sub1.example.org
+node_subcollector=sub2.example.org
+node_subcollector=sub3.example.org
 ```
 
 #### Multiple dedicated proxies
@@ -67,11 +67,11 @@ Proxy set and the subcollector set are disjoint. This configuration is the best 
 
 In the configuration below, active proxy will prefer the first `node_proxy`, all the other proxies will be passive.
 ```
-node_proxy=proxy1.securitycloud.com
-node_proxy=proxy2.securitycloud.com
-node_subcollector=sub1.securitycloud.com
-node_subcollector=sub2.securitycloud.com
-node_subcollector=sub3.securitycloud.com
+node_proxy=proxy1.example.org
+node_proxy=proxy2.example.org
+node_subcollector=sub1.example.org
+node_subcollector=sub2.example.org
+node_subcollector=sub3.example.org
 ```
 
 ### Check node configuration

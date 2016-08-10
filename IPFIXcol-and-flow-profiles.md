@@ -3,7 +3,7 @@
 The goal of flow profiling is multi-label classification (based on a set of rules)
 into predefined groups. These labels can be used for further flow processing.
 The basic terminology includes profiles and channels. The _profiles_ represent
-groups of defined data based on one or more channels, where each _channel_ 
+groups of defined data based on one or more channels, where each _channel_
 represents a filter and a source of flow data. In this case, the source of flow
 data should not be confused with an IPFIX exporter. When a flow satisfieds
 a condition of any channel of a profile, then the flow will be assigned to
@@ -20,7 +20,7 @@ that belong to the profile "emails".
 
 The profiles can be nested and create a tree hierarchy (as shown in Figure 1).
 Each channel in a profile uses one or more channels as a flow source. Those
-channels can only use data provided by channels of the *direct* parent of the profile. 
+channels can only use data provided by channels of the *direct* parent of the profile.
 For example, the channel "http"
 in the profile "office" can use only "net1", "net2" or "net3" channels.
 The exception is the highest level i.e. "live" profile. This profile must be
@@ -36,17 +36,17 @@ For a startup configuration for IPFIXcol, see this [manual](IPFIXcol-and-distrib
 
 ## Configuration
 
-This section describes parts of a configuration file for profiles. 
+This section describes parts of a configuration file for profiles.
 Example [configuration](../blob/master/ipfixcol/examples/02_Distributed_environment/subcollector_node/storage_with_profiles/profiles.xml) for an email subprofile can be found here..
 
 Note: Profile names and channel names should match a format that corresponds to
-the variables in the C language. The names matches regular expression 
+the variables in the C language. The names matches regular expression
 `[a-zA-Z_][a-zA-Z0-9_]*`
 
 ### Profile (`<profile>`)
 Each profile has a name attribute (i.e. `<name>`) for identification
 among other profiles. The attribute must be unique only among a group of
-profiles those belong to the common parent profile. In the definition of 
+profiles those belong to the common parent profile. In the definition of
 each profile **must** be exactly one definition of following elements:
 
 * `<type>` - Profile type (_normal_ or _shadow_). _Normal_ profile stores all

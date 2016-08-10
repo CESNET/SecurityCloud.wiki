@@ -2,7 +2,7 @@
 
 IPFIXcol is a flexible IPFIX and NetFlow data collector designed to be easily
 extensible by plugins. The collector uses input, intermediate and output
-plugins to receive, modify and store data. For more information see 
+plugins to receive, modify and store data. For more information see
 the [IPFIXcol Github page](http://github.com/CESNET/ipfixcol/).
 
 For installation steps see [SW prerequisities](https://github.com/CESNET/SecurityCloud/wiki/SW-prerequisites-installation#ipfixcol).
@@ -20,10 +20,10 @@ IPFIXcol stores its configurations in the **/etc/ipfixcol/** directory
 Elements assigned by [IANA](http://www.iana.org/assignments/ipfix/ipfix.xml) and
 enterprise-specific Information Elements. Feel free to add here your elements.
 
-* **internalcfg.xml** contains configuration of plugins (name, path, etc.) 
+* **internalcfg.xml** contains configuration of plugins (name, path, etc.)
 used in startup.xml. Can be viewed/edited with **ipfixconf** tool.
 
-* **startup.xml** (the most important) describes how IPFIXcol is 
+* **startup.xml** (the most important) describes how IPFIXcol is
 configured at startup, which plugins are used and, for example, where flows
 will be stored. The XML is self-documented, so read the elements
 description carefully. Several configuration examples are given in
@@ -36,7 +36,7 @@ exporting process.
 * `<exportingProcess>` specifies output plugin(s).
 
 Section with intermediate plugins (`<intermediatePlugins>`) is optional.
-The names and pages of all supported plugins are available in 
+The names and pages of all supported plugins are available in
 [IPFIXcol Plugins](http://github.com/CESNET/ipfixcol).
 
 Most of the IPFIXcol plugins have manual pages that closely describe their
@@ -54,8 +54,8 @@ using UDP protocol is an undersized receive buffer of the socket. The actual
 size of the buffer the operating system provides is limited by operating
 system-level maximums.
 
-We strongly recommend to increase the limits before first start of the 
-collector. For the most Linux distributions, you can use for example following 
+We strongly recommend to increase the limits before first start of the
+collector. For the most Linux distributions, you can use for example following
 commands (values are in bytes):
 
 ```bash
@@ -66,7 +66,7 @@ sysctl -w net.core.rmem_default=26214400
 ##<a name="example">First start
 
 In the file "/etc/ipficol/startup.xml" is already prepared a complex
-configuration, but let's start with something really simple. 
+configuration, but let's start with something really simple.
 For example, say you want to store all flows received by the collector over UDP
 or TCP protocol into JSON format. This can be very useful for analysis what
 is in the records (an identification and a content of IPFIX elements)
@@ -87,18 +87,18 @@ one storage plugin (json). Example configuration is available here for
 		</tcpCollector>
 		<exportingProcess>File writer</exportingProcess>
 	</collectingProcess>
-    
+
     <!--## Exporting process configuration -->
 	<exportingProcess>
 		<name>File writer</name>
-		<destination>			
+		<destination>
 			<name>JSON storage plugin</name>
 			<fileWriter>
 				<fileFormat>json</fileFormat>
 				...
 			</fileWriter>
 		</destination>
-		
+
 		<singleManager>yes</singleManager>
 	</exportingProcess>
 </ipfix>
@@ -109,7 +109,7 @@ a configuration of TCP input `<tcpCollector>` or UDP input `<udpCollector>`.
 On the _same_ level as the `<collectingProcess>` is also `<exportingProcess>`
 with the configuration of JSON output plugin (type of the plugin is defined
 by the node `<fileFormat>` inside `<fileWriter>`). Various options define
-the transformation process of IPFIX records to an output format. JSON records will be 
+the transformation process of IPFIX records to an output format. JSON records will be
 stored into files to the directory `/tmp/ipfixcol/flow/%Y/%m/%d/` where
 `/%Y/%m/%d/` is replaced with the current system time. The output file is
 automatically rotated and renamed every N minutes, in this case 5 minutes.
@@ -161,15 +161,15 @@ see `ipfixsend -h`). In this case, the problem with UDP templates does not apply
 because the tool sends templates immediately after the start.
 
 After a while, it is time to analyze JSON files. To transform any file into
-more human readable form you can use any JSON formatter or 
-[this](../blob/master/ipfixcol/examples/01_QuickStartGuide/json_pretty.py) 
+more human readable form you can use any JSON formatter or
+[this](../blob/master/ipfixcol/examples/01_QuickStartGuide/json_pretty.py)
 simple script:
 
 ```bash
 cat <json_file> | python json_pretty.py > <output_file>   # (Python 2.7)
 ```
 
-If you can see one or more elements with name "eXXidYY" where XX is 
+If you can see one or more elements with name "eXXidYY" where XX is
 an Enterprise number and YY is an Element ID, it means the collector
 doesn't known name and semantic of these elements. Because this information
 is not part of IPFIX templates, you have to add descriptions into the IPFIXcol

@@ -52,7 +52,7 @@ $ ps -C glusterd,glusterfs,glusterfsd
 Connections between nodes should be established:
 ```Shell
 $ netstat -tavn | grep "2400[7|8]"
-tcp        0      0 0.0.0.0:24007           0.0.0.0:*               LISTEN     
+tcp        0      0 0.0.0.0:24007           0.0.0.0:*               LISTEN
 tcp        0      0 10.4.0.25:49144         10.4.0.41:24007         ESTABLISHED
 tcp        0      0 127.0.0.1:24007         127.0.0.1:49069         ESTABLISHED
 tcp        0      0 10.4.0.25:49142         10.4.0.25:24007         ESTABLISHED
@@ -67,9 +67,9 @@ All nodes should be present in the trusted pool in a connected state:
 ```Shell
 $ gluster pool list
 UUID                                    Hostname                        State
-b6a46565-45c1-4b54-8611-950616cbc765    sub1.securitycloud.com          Connected 
-9435070c-0f2c-40b9-be94-da91c4a4c0d3    sub2.securitycloud.com          Connected 
-609e386e-ca6f-4a89-932f-0d70557bac12    sub3.securitycloud.com          Connected 
+b6a46565-45c1-4b54-8611-950616cbc765    sub1.example.org          Connected
+9435070c-0f2c-40b9-be94-da91c4a4c0d3    sub2.example.org          Connected
+609e386e-ca6f-4a89-932f-0d70557bac12    sub3.example.org          Connected
 ...
 ```
 
@@ -83,9 +83,9 @@ Status: Started
 Number of Bricks: 1 x 10 = 10
 Transport-type: tcp
 Bricks:
-Brick1: sub1.securitycloud.com:/data/glusterfs/conf/brick
-Brick2: sub2.securitycloud.com:/data/glusterfs/conf/brick
-Brick3: sub3.securitycloud.com:/data/glusterfs/conf/brick
+Brick1: sub1.example.org:/data/glusterfs/conf/brick
+Brick2: sub2.example.org:/data/glusterfs/conf/brick
+Brick3: sub3.example.org:/data/glusterfs/conf/brick
 ...
 Options Reconfigured:
 network.ping-timeout: 10
@@ -102,9 +102,9 @@ Status: Started
 Number of Bricks: 8 x 2 = 16
 Transport-type: tcp
 Bricks:
-Brick1: sub1.securitycloud.com:/data/glusterfs/flow/brick1
-Brick2: sub2.securitycloud.com:/data/glusterfs/flow/brick2
-Brick3: sub2.securitycloud.com:/data/glusterfs/flow/brick1
+Brick1: sub1.example.org:/data/glusterfs/flow/brick1
+Brick2: sub2.example.org:/data/glusterfs/flow/brick2
+Brick3: sub2.example.org:/data/glusterfs/flow/brick1
 ...
 Options Reconfigured:
 cluster.nufa: enable
@@ -120,16 +120,16 @@ $ gluster volume status conf
 Status of volume: conf
 Gluster process                             TCP Port  RDMA Port  Online  Pid
 ------------------------------------------------------------------------------
-Brick sub1.securitycloud.com:/data/glusterf
-s/conf/brick                                49152     0          Y       9370 
-Brick sub2.securitycloud.com:/data/glusterf
-s/conf/brick                                49152     0          Y       9005 
-Brick sub3.securitycloud.com:/data/glusterf
-s/conf/brick                                49152     0          Y       8964 
+Brick sub1.example.org:/data/glusterf
+s/conf/brick                                49152     0          Y       9370
+Brick sub2.example.org:/data/glusterf
+s/conf/brick                                49152     0          Y       9005
+Brick sub3.example.org:/data/glusterf
+s/conf/brick                                49152     0          Y       8964
 ...
-Self-heal Daemon on sub1.securitycloud.com  N/A       N/A        Y       9701 
-Self-heal Daemon on sub2.securitycloud.com  N/A       N/A        Y       9242 
-Self-heal Daemon on sub3.securitycloud.com  N/A       N/A        Y       9201 
+Self-heal Daemon on sub1.example.org  N/A       N/A        Y       9701
+Self-heal Daemon on sub2.example.org  N/A       N/A        Y       9242
+Self-heal Daemon on sub3.example.org  N/A       N/A        Y       9201
 ...
 Task Status of Volume conf
 ------------------------------------------------------------------------------
@@ -140,16 +140,16 @@ $ gluster volume status flow
 Status of volume: flow
 Gluster process                             TCP Port  RDMA Port  Online  Pid
 ------------------------------------------------------------------------------
-Brick sub1.securitycloud.com:/data/glusterf
-s/flow/brick1                               49153     0          Y       9660 
-Brick sub2.securitycloud.com:/data/glusterf
-s/flow/brick2                               49153     0          Y       9201 
-Brick sub2.securitycloud.com:/data/glusterf
-s/flow/brick1                               49154     0          Y       9220 
+Brick sub1.example.org:/data/glusterf
+s/flow/brick1                               49153     0          Y       9660
+Brick sub2.example.org:/data/glusterf
+s/flow/brick2                               49153     0          Y       9201
+Brick sub2.example.org:/data/glusterf
+s/flow/brick1                               49154     0          Y       9220
 ...
-Self-heal Daemon on sub1.securitycloud.com  N/A       N/A        Y       9701 
-Self-heal Daemon on sub3.securitycloud.com  N/A       N/A        Y       9201 
-Self-heal Daemon on sub2.securitycloud.com  N/A       N/A        Y       9242
+Self-heal Daemon on sub1.example.org  N/A       N/A        Y       9701
+Self-heal Daemon on sub3.example.org  N/A       N/A        Y       9201
+Self-heal Daemon on sub2.example.org  N/A       N/A        Y       9242
 ...
 Task Status of Volume flow
 ------------------------------------------------------------------------------
@@ -167,7 +167,7 @@ And finally, try to write some data to the volumes. You should be able to access
 ```Shell
 $ dd if=/dev/urandom of=/data/conf/test.bin bs=4M count=1
 $ dd if=/dev/urandom of=/data/flow/test.bin bs=4M count=1
-$ ls -l /data/conf/test.bin /data/flow/test.bin 
+$ ls -l /data/conf/test.bin /data/flow/test.bin
 -rw-r--r-- 1 root root 4194304 Jul 28 12:36 /data/conf/test.bin
 -rw-r--r-- 1 root root 4194304 Jul 28 12:37 /data/flow/test.bin
 ```

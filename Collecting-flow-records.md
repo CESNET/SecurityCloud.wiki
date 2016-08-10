@@ -5,8 +5,8 @@ that consists of:
 * auxiliary tools
 
 For simplicity, first we will show how to use the collector for basic tasks
-in non-distributed environment. For this purpose there is a prepared wikipage 
-with [Quick Start Guide](IPFIXcol Quick Start Guide) for IPFIXcol where 
+in non-distributed environment. For this purpose there is a prepared wikipage
+with [Quick Start Guide](IPFIXcol Quick Start Guide) for IPFIXcol where
 you can find information about configuration files and the first start with
 simple example.
 

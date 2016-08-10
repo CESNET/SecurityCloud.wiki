@@ -1,12 +1,12 @@
 ##<a name="node"></a>Nodes
 
 For distributed data processing let's specify two types of server nodes,
-*proxy* and *subcollector*. Both of these nodes use IPFIXcol, but with 
+*proxy* and *subcollector*. Both of these nodes use IPFIXcol, but with
 different configurations.
 
 * *Proxy* is an entry point for flows from your network probes (exporters).
 Main purpose of this node is to distribute flow records to specified
-*subcollectors*. Because this node can be a bottleneck, a configuration of 
+*subcollectors*. Because this node can be a bottleneck, a configuration of
 IPFIXcol should contain only plugins for flow receiving and forwarding.
 * *Subcollector* is a node for processing and storing flows.
 
@@ -19,25 +19,25 @@ shows the configuration of the input plugin for receiving UDP pakets
 the output plugin ("forwarding").
 
 As you probably noticed, the name of the input plugin is slightly different.
-In connection with Quick Start Guide, we previously mentioned 
-the [problem](IPFIXcol----Quick-Start-Guide#udp_warning) 
+In connection with Quick Start Guide, we previously mentioned
+the [problem](IPFIXcol----Quick-Start-Guide#udp_warning)
 with a distribution of IPFIX templates over UDP protocol.
 Because we want to create a distributed
 high availability collector, we have to be able to replace an active proxy
 node with any backup proxy, for example, when the node with the active proxy
 fails. This is not possible with standard UDP input plugin ("udpCollector"),
-as the new proxy would have to wait for the templates and in the meantime 
+as the new proxy would have to wait for the templates and in the meantime
 many IPFIX records would have been lost. The modified UDP plugin shares
 the templates continuously among all (backup) proxies using Corosync as
-communication layer and thus solves the issue with the templates. 
-The modified plugin, compared to the original plugin, adds the new option 
+communication layer and thus solves the issue with the templates.
+The modified plugin, compared to the original plugin, adds the new option
 `<CPGName>ipfixcol</CPGName>` with a name of a synchronization group.
 
 The forwarding plugin distributes IPFIX packets over the network to one
 or more *subcollectors* using TCP protocol and non-blocking sockets.
 In this configuration every packet is forwarded
 to one of configured destinations using Round Robin distribution model.
-If one or more destination *subcollectors* are disconnected, the plugin will 
+If one or more destination *subcollectors* are disconnected, the plugin will
 periodically try to reconnect them. When a packet cannot be delivered to
 a destination, the packet will be send to next destination in order to
 prevent packet lost.
@@ -50,7 +50,7 @@ that can run on the same node as any *subcollector*, flows should be
 forwarded to different port (for example: 4741). An alternative version of
 the startup configuration for receiving TCP packet ("tcpCollector") is
 available [here](../blob/master/ipfixcol/examples/02_Distributed_environment/proxy_node/proxyTCP.xml).
-Feel free to copy above configurations and edit (at least) the list of 
+Feel free to copy above configurations and edit (at least) the list of
 the destination IP adresses.
 
 ##<a name="collector"></a>Subcollector node
@@ -67,7 +67,7 @@ task type.
 ###<a name="flow_storage"></a>Flow storage
 
 An essential task of *subcollector* nodes is storing incoming flows to files
-of 5 minutes timeslots readable by fdistdump (or nfdump). For this purpose, 
+of 5 minutes timeslots readable by fdistdump (or nfdump). For this purpose,
 you can use the [configuration](../blob/master/ipfixcol/examples/02_Distributed_environment/subcollector_node/storage/collector.xml) that
 uses input plugin (tcpCollector) for receiving forwarded packets with flows
 from a *proxy* node. Flow storage is realized by the output
@@ -120,7 +120,7 @@ configuration and more information see manual page of the JSON plugin
 
 Note: All configurations of *subcollector* nodes above also can be used in
 non-distributed environment where flow data directly comes from network probes
-(useful for testing). Just keep in mind that all examples for 
-*subcollector* nodes above use a non-standard port (to avoid collision 
+(useful for testing). Just keep in mind that all examples for
+*subcollector* nodes above use a non-standard port (to avoid collision
 with *proxy* nodes). Given configurations also can be combined, so
 one collector can store and stream flow simultaneously.
