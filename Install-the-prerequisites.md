@@ -58,7 +58,7 @@ $ lnf_ex02_reader -f out.flow
 IPFIXcol framework is a set of **collector** for capturing IPFIX NetFlow data, input, intermediate and storage **plugins** for collector and **tools** for data processing. More on project [GitHub page](https://github.com/CESNET/ipfixcol).
 
 ### Prerequisities
-CentOS: `gcc-c++ libxml2-devel openssl-devel lksctp-tools-devel docbook-style-xsl doxygen corosync-devel`  
+CentOS: `gcc-c++ libxml2-devel openssl-devel lksctp-tools-devel docbook-style-xsl doxygen corosynclib-devel`  
 Debian: `pkg-config libxml2-dev libssl-dev libsctp-dev xsltproc docbook-xsl doxygen libcpg-dev corosync-dev`
 
 ### Installation from the source
