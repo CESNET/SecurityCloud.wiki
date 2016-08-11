@@ -128,7 +128,7 @@ drwxr-x--x 3 root root 4096 Jul 29 11:45 sub3.example.org
 ```
 
 #### Querying
-Now we got some flow data on each node that we can query, hooray :heart_eyes:! In a subdirectory named after the node's hostname, there is a directory structure in the form of a `year/month/day/` (e.g. /data/flow/sub1.example.org/2016/08/10/) where all your flow data are stored. Path parameter to the `fdistdump-ha` is either absolute path or a path relative to the subdirectory named after the node's hostname (e.g. year/ or year/month/ or year/month/day/, ...). For more information run `fdistdump-ha -h`.
+Now we got some flow data on each node that we can query, hooray! In a subdirectory named after the node's hostname, there is a directory structure in the form of a `year/month/day/` (e.g. /data/flow/sub1.example.org/2016/08/10/) where all your flow data are stored. Path parameter to the `fdistdump-ha` is either absolute path or a path relative to the subdirectory named after the node's hostname (e.g. year/ or year/month/ or year/month/day/, ...). For more information run `fdistdump-ha -h`.
 ```Shell
 $ fdistdump-ha -f "-s srcport" 2016
 launching command: mpiexec -wdir /tmp/ -host proxy1.example.org,sub1.example.org,sub2.example.org,sub3.example.org fdistdump -s srcport /data/glusterfs/flow/brick1/%h/2016

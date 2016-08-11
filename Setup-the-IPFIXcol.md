@@ -1,4 +1,4 @@
-If you don't have any experience with the IPFIXcol, please read at least the [collecting flow records](Collecting flow records) section of this wiki. If you've already worked with the IPFIXcol before, read it anyway :smile:.
+If you don't have any experience with the IPFIXcol, please read at least the [collecting flow records](Collecting flow records) section of this wiki. If you've already worked with the IPFIXcol before, read it anyway.
 
 ### Run the installation script
 On an arbitrary node run:
