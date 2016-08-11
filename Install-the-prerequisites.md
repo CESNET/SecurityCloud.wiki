@@ -33,7 +33,7 @@ CentOS uses `/usr/lib/` or `/usr/lib64/`, Debian uses [multiarch](https://wiki.d
 C interface for processing nfdump files. More on project [GitHub page](https://github.com/VUTBR/nf-tools).
 
 ### Prerequisities
-CentOS: `patch bzip2-devel`
+CentOS: `patch bzip2-devel`  
 Debian: `libbz2-dev`
 
 ### Installation from the source
@@ -58,7 +58,7 @@ $ lnf_ex02_reader -f out.flow
 IPFIXcol framework is a set of **collector** for capturing IPFIX NetFlow data, input, intermediate and storage **plugins** for collector and **tools** for data processing. More on project [GitHub page](https://github.com/CESNET/ipfixcol).
 
 ### Prerequisities
-CentOS: `gcc-c++ libxml2-devel openssl-devel lksctp-tools-devel docbook-style-xsl doxygen corosynclib-devel`
+CentOS: `gcc-c++ libxml2-devel openssl-devel lksctp-tools-devel docbook-style-xsl doxygen corosynclib-devel`  
 Debian: `pkg-config libxml2-dev libssl-dev libsctp-dev xsltproc docbook-xsl doxygen libcpg-dev corosync-dev`
 
 ### Installation from the source
@@ -98,7 +98,7 @@ $ make install
 fdistdump is a fast, scalable and distributed tool to query Internet Protocol flow files. The master/slave communication model allows it to run jobs on unlimited number of nodes, including a single local node. Among other features, fdistdump allows you to list, sort and aggregate records with the possibility to apply powerful record filter. More on project [GitHub page](https://github.com/CESNET/fdistdump).
 
 ### Prerequisites
-CentOS: `mpich-devel mpich-autoload`
+CentOS: `mpich-devel mpich-autoload`  
 Debian: `libmpich-dev`
 
 ### Installation from the source
@@ -121,7 +121,7 @@ CentOS and Debian: `corosync`
 Pacemaker is an advanced, scalable High-Availability cluster resource manager for Linux-HA (Heartbeat) and/or Corosync. It supports "n-node" clusters with significant capabilities for managing resources and dependencies. It will run scripts at initialization, when machines go up or down, when related resources fail and can be configured to periodically check resource health. More on the [official website](http://clusterlabs.org/) or project [GitHub page](https://github.com/ClusterLabs/pacemaker).
 
 ### Installation from the repositories
-CentOS: `pacemaker`
+CentOS: `pacemaker`  
 Debian Jessie doesn't contain the Pacemaker packages, we will use `jessie-backports`:
 ```sh
 $ echo "deb http://http.debian.net/debian jessie-backports main" > /etc/apt/sources.list.d/jessie-backports.list
