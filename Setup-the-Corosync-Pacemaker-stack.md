@@ -54,7 +54,7 @@ pacemakerd
 
 ```
 
-Installation script also set some **properties** (attributes) for you. Important properties are `flow-primary-brick` and `flow-backup-brick` which should be set to the values of `gfs_flow_primary_brick` and `gfs_flow_backup_brick` options from `setup.conf`, respectively. Property `stonith-enabled` is set to false, you should enable STONITH if you have any fencing device. As you can see in the Node Attributes section of the output, each subcollector has assigned a `successor`.
+Installation script also set some **properties** (attributes) for you. Important properties are `flow-primary-brick` and `flow-backup-brick` which should be set to the values of `gfs_flow_primary_brick` and `gfs_flow_backup_brick` options from `install.conf`, respectively. Property `stonith-enabled` is set to false, you should enable STONITH if you have any fencing device. As you can see in the Node Attributes section of the output, each subcollector has assigned a `successor`.
 ```Shell
 $ pcs property show
 Cluster Properties:

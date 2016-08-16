@@ -75,7 +75,7 @@ node_subcollector=sub3.example.org
 ```
 
 ### Check node configuration
-Once you have your cluster ready and node section of the `setup.conf` filled, you can run some tests that should verify correct cluster setup.
+Once you have your cluster ready and node section of the `install.conf` filled, you can run some tests that should verify correct cluster setup.
 ```
 ./install.sh check
 ```
