@@ -58,7 +58,7 @@ We strongly recommend to increase the limits before first start of the
 collector. For the most Linux distributions, you can use for example following
 commands (values are in bytes):
 
-```bash
+```Shell
 sysctl -w net.core.rmem_max=26214400
 sysctl -w net.core.rmem_default=26214400
 ```
@@ -77,7 +77,7 @@ one storage plugin (json). Example configuration is available here for
 [UDP](../blob/master/ipfixcol/examples/01_QuickStartGuide/udp2json.xml) and
 [TCP](../blob/master/ipfixcol/examples/01_QuickStartGuide/tcp2json.xml).
 
-```xml
+```XML
 <ipfix xmlns="...">
 	<!--## Collecting process configuration -->
 	<collectingProcess>
@@ -165,7 +165,7 @@ more human readable form you can use any JSON formatter or
 [this](../blob/master/ipfixcol/examples/01_QuickStartGuide/json_pretty.py)
 simple script:
 
-```bash
+```Shell
 cat <json_file> | python json_pretty.py > <output_file>   # (Python 2.7)
 ```
 

@@ -6,7 +6,7 @@ Passwordless SSH access from all nodes to all nodes is mandatory. You can either
 
 # NTP
 Setup NTP and keep physical clock synchronized across all the nodes:
-```sh
+```Shell
 $ yum install -y ntp #CentOS
 $ apt-get install -y ntp #Debian
 # now you can edit /etc/ntp.conf, but default values should work too
@@ -25,7 +25,7 @@ Use your DNS server or `/ets/hosts` file to map addresses to hostnames. Mapping 
 In this repository we keep all the things that are required to glue together the programs and tools to create SecurityCloud collector as a whole. It also contains installation script that will help you setup collector on your cluster and example configuration files which you can use as a base for your specific configuration.
 
 First, clone the repository on arbitrary single node:
-```sh
+```Shell
 git clone https://github.com/CESNET/SecurityCloud.git
 ```
 Then look into the `SecurityCloud/install/` directory, where you should find `install.sh` installation script and its configuration file `install.conf`. Configuration is simple `key=value`, you can edit supplied example configuration file.

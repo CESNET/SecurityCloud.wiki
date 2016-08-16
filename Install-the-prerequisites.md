@@ -37,7 +37,7 @@ CentOS: `patch bzip2-devel`
 Debian: `libbz2-dev`
 
 ### Installation from the source
-```sh
+```Shell
 $ git clone https://github.com/VUTBR/nf-tools.git
 $ cd nf-tools/libnf/c/
 $ ./prepare-nfdump.sh
@@ -48,7 +48,7 @@ $ make install
 ```
 
 ### Test
-```sh
+```Shell
 $ libnf-info
 $ lnf_ex01_writer -f out.flow -n 1000
 $ lnf_ex02_reader -f out.flow
@@ -62,7 +62,7 @@ CentOS: `gcc-c++ libxml2-devel openssl-devel lksctp-tools-devel docbook-style-xs
 Debian: `pkg-config libxml2-dev libssl-dev libsctp-dev xsltproc docbook-xsl doxygen libcpg-dev corosync-dev`
 
 ### Installation from the source
-```sh
+```Shell
 $ git clone --branch devel https://github.com/CESNET/ipfixcol.git
 
 #IPFIXcol base
@@ -102,7 +102,7 @@ CentOS: `mpich-devel mpich-autoload`
 Debian: `libmpich-dev`
 
 ### Installation from the source
-```sh
+```Shell
 $ git clone --branch develop https://github.com/CESNET/fdistdump.git
 $ cd fdistdump/
 $ autoreconf -i
@@ -123,7 +123,7 @@ Pacemaker is an advanced, scalable High-Availability cluster resource manager fo
 ### Installation from the repositories
 CentOS: `pacemaker`  
 Debian Jessie doesn't contain the Pacemaker packages, we will use `jessie-backports`:
-```sh
+```Shell
 $ echo "deb http://http.debian.net/debian jessie-backports main" > /etc/apt/sources.list.d/jessie-backports.list
 $ apt-get update
 $ apt-get install -y -t jessie-backports pacemaker
@@ -136,7 +136,7 @@ PCS is a Pacemaker/Corosync configuration system. It makes configuration and man
 Precompiled package `pcs` is unfortunately only available for CentOS. For Debian the default configuration shell is `crmsh`, but we need PCS for configuration consistency.
 
 ### Installation form the source - Debian
-```sh
+```Shell
 $ apt-get install -y python-setuptools python-lxml
 $ git clone https://github.com/ClusterLabs/pcs.git
 $ cd pcs/
@@ -148,12 +148,12 @@ GlusterFS is a scalable network filesystem. Using common off-the-shelf hardware,
 
 ### Installation from the repositories
 On Centos, we have to install an additional repository:
-```sh
+```Shell
 $ yum install -y centos-release-gluster38
 $ yum update
 $ yum install -y glusterfs-server glusterfs-resource-agents
 ```
 Debian:
-```sh
+```Shell
 $ apt-get install -y glusterfs-server
 ```
