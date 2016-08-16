@@ -145,7 +145,8 @@ first                       last                        bytes       pkts        
 2015-08-03 12:11:23.204     2015-08-03 12:11:32.159     12.9 k      170         170       123         00:00:08.955     11.5 k      19.0      76.0
 2015-08-03 12:11:22.359     2015-08-03 12:11:31.821     72.2 k      930         160       2703        00:00:09.462     61.0 k      98.3      77.0
 
-summary: 39.8 k flows, 567.0 k packets, 490.0 M bytes
-         0.068097 seconds, 584.3 k flows/second
+processed records summary:
+        39.8 k flows, 567.0 k packets, 490.0 M bytes
+        0.068097 seconds, 584.3 k flows/second
 ```
-On the first line of the output you can see the actual command we are running (`fdistdump-ha` is just a wrapper for `fdistdump`). The command is suited for the current state of the cluster (if node is down, use its successor). Following lines are results to your query!
+On the first line of the output you can see the actual command we are running (`fdistdump-ha` is just a wrapper for `fdistdump`). The command is suited for the current state of the cluster (if node is down, use its successor). Following lines are results of your query.
