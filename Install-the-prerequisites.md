@@ -63,7 +63,7 @@ Debian: `pkg-config libxml2-dev libssl-dev libsctp-dev xsltproc docbook-xsl doxy
 
 ### Installation from the source
 ```Shell
-$ git clone --branch devel https://github.com/CESNET/ipfixcol.git
+$ git clone https://github.com/CESNET/ipfixcol.git
 
 #IPFIXcol base
 $ cd ipfixcol/base/
@@ -103,7 +103,7 @@ Debian: `libmpich-dev`
 
 ### Installation from the source
 ```Shell
-$ git clone --branch develop https://github.com/CESNET/fdistdump.git
+$ git clone https://github.com/CESNET/fdistdump.git
 $ cd fdistdump/
 $ autoreconf -i
 $ ./configure --prefix=/usr/
