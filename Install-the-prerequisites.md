@@ -30,7 +30,7 @@ Each distribution and architecture have different default library paths, so choo
 CentOS uses `/usr/lib/` or `/usr/lib64/`, Debian uses [multiarch](https://wiki.debian.org/Multiarch/) `/usr/lib/<triplet>` (for instance `/usr/lib/x86_64-linux-gnu/`).
 
 ## libnf
-C interface for processing nfdump files. More on project [GitHub page](https://github.com/VUTBR/nf-tools).
+C interface for processing nfdump files. More on project [GitHub page](https://github.com/VUTBR/libnf).
 
 ### Prerequisities
 CentOS: `patch bzip2-devel`  
@@ -38,8 +38,8 @@ Debian: `libbz2-dev`
 
 ### Installation from the source
 ```Shell
-$ git clone https://github.com/VUTBR/nf-tools.git
-$ cd nf-tools/libnf/c/
+$ git clone https://github.com/VUTBR/libnf.git
+$ cd libnf/
 $ ./prepare-nfdump.sh
 $ autoreconf -i
 $ ./configure --prefix=/usr/ --libdir=$LIBDIR
