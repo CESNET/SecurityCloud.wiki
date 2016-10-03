@@ -38,7 +38,7 @@ Debian: `libbz2-dev`
 
 ### Installation from the source
 ```Shell
-$ git clone https://github.com/VUTBR/libnf.git
+$ git clone --recursive https://github.com/VUTBR/libnf.git
 $ cd libnf/
 $ ./prepare-nfdump.sh
 $ autoreconf -i
