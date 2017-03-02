@@ -97,7 +97,7 @@ IPFIXcol framework is a set of **collector** for capturing IPFIX NetFlow data, i
 
 ### Installation from the repository
 ```Shell
-yum install ipfixcol ipfixcol-lnfstore-output
+yum install ipfixcol ipfixcol-lnfstore-output ipfixcol-udp-cpg-input
 ```
 
 ### Installation from the source
