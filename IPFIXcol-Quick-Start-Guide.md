@@ -1,4 +1,4 @@
-##<a name="what"></a>What is IPFIXcol
+## What is IPFIXcol
 
 IPFIXcol is a flexible IPFIX and NetFlow data collector designed to be easily
 extensible by plugins. The collector uses input, intermediate and output
@@ -48,7 +48,7 @@ For example (manual page of JSON storage plugin): `man ipfixcol-json-output`
 If manual page is not available you can use README file in plugin's source
 code directory that should include same info.
 
-##<a name="recmd"></a>Recommendation
+## Recommendation
 One of the most common causes of lost flow records transmitted over networks
 using UDP protocol is an undersized receive buffer of the socket. The actual
 size of the buffer the operating system provides is limited by operating
@@ -63,7 +63,7 @@ sysctl -w net.core.rmem_max=26214400
 sysctl -w net.core.rmem_default=26214400
 ```
 
-##<a name="example">First start
+## First start
 
 In the file "/etc/ipficol/startup.xml" is already prepared a complex
 configuration, but let's start with something really simple.
