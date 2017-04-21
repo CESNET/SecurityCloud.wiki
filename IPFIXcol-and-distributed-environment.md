@@ -1,4 +1,4 @@
-##<a name="node"></a>Nodes
+## Nodes
 
 For distributed data processing let's specify two types of server nodes,
 *proxy* and *subcollector*. Both of these nodes use IPFIXcol, but with
@@ -10,7 +10,7 @@ Main purpose of this node is to distribute flow records to specified
 IPFIXcol should contain only plugins for flow receiving and forwarding.
 * *Subcollector* is a node for processing and storing flows.
 
-##<a name="proxy"></a>Proxy node
+## Proxy node
 
 An [example](../blob/master/ipfixcol/examples/02_Distributed_environment/proxy_node/proxyUDP.xml)
 configuration file for a UDP *proxy* node
@@ -53,7 +53,7 @@ available [here](../blob/master/ipfixcol/examples/02_Distributed_environment/pro
 Feel free to copy above configurations and edit (at least) the list of
 the destination IP adresses.
 
-##<a name="collector"></a>Subcollector node
+## Subcollector node
 
 The configuration of a *proxy* node is common for all tasks below, so following
 subsections show only how to configure *subcollector* nodes for particular
@@ -64,7 +64,7 @@ task type.
 > the system time of the machine. Different system time may cause that results
 > of future fdistdump queries will be misleading!
 
-###<a name="flow_storage"></a>Flow storage
+### Flow storage
 
 An essential task of *subcollector* nodes is storing incoming flows to files
 of 5 minutes timeslots readable by fdistdump (or nfdump). For this purpose,
@@ -79,7 +79,7 @@ path `<storagePath>`. All files will be stored into the directories based on
 the template `<storagePath>/YYYY/MM/DD/` where "/YYYY/MM/DD" means
 year/month/day and is replaced by a system time at the time of file creation.
 
-###<a name="flow_profile"></a>Flow storage with profiles
+### Flow storage with profiles
 
 A profiling is a specific type of a view on flow data that allows you to filter
 and store selected flows. A profile is defined by its name, type, one or more
@@ -107,7 +107,7 @@ plugin (ipfixcol-profiler-inter).
 configuration is missing, because directories are specified in the
 configuration of the profiles.
 
-###<a name="flow_stream"></a>Flow streaming in JSON
+### Flow streaming in JSON
 
 You can also stream flow data in readable JSON format for further processing.
 To do this use the [configuration](../blob/master/ipfixcol/examples/02_Distributed_environment/subcollector_node/streaming_in_json/collector.xml)
