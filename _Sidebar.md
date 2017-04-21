@@ -1,6 +1,6 @@
-* [Home](home)
+* [Home](Home)
 * [Installation](Installation)
-  * [Install the prerequisites](Install the prerequisites)
+  * [Install the prerequisites](Install-the-prerequisites)
   * [Setup the cluster](Setup the cluster)
   * [Setup the storage](Setup the storage)
   * [Setup the IPFIXcol](Setup the IPFIXcol)
