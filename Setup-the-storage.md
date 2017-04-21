@@ -8,12 +8,12 @@ Configuration options in `install.conf` for GlusterFS are all mandatory and have
 
 In the exmple below, the paths are set according to the [naming convention](http://gluster.readthedocs.io/en/latest/Administrator%20Guide/Brick%20Naming%20Conventions/). It is not mandatory, but we recommend to use the paths from the example configuration. If any of the directories doesn't exist, it will be created by the installation script.
 ```
-gfs_conf_brick=/data/glusterfs/conf/brick/
-gfs_flow_primary_brick=/data/glusterfs/flow/brick1/
-gfs_flow_backup_brick=/data/glusterfs/flow/brick2/
+gfs_conf_brick=/data/glusterfs/conf/brick
+gfs_flow_primary_brick=/data/glusterfs/flow/brick1
+gfs_flow_backup_brick=/data/glusterfs/flow/brick2
 
-gfs_conf_mount=/data/conf/
-gfs_flow_mount=/data/flow/
+gfs_conf_mount=/data/conf
+gfs_flow_mount=/data/flow
 ```
 
 ### Start and enable required services
